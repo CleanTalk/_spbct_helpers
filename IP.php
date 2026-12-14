@@ -657,10 +657,10 @@ class IP
      */
     public static function isIpv6AddrInIpv6Network($ip, $network, $mask)
     {
-        if ( defined('AF_INET6') ) {
+        if ( function_exists('inet_pton') ) {
             try {
                 $ip_ptoned = inet_pton($ip);
-                if (false === $ip) {
+                if (false === $ip_ptoned) {
                     return false;
                 }
                 $binary_ip = self::convertInetTobBits($ip_ptoned);
